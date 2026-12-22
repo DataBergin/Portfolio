@@ -1,0 +1,34 @@
+.figure { margin-top: 1.75rem; }
+.figure-title { font-weight: 600; line-height: 1.4; }
+figcaption { margin-top: 0.7rem; font-size: 0.9rem; line-height: 1.5; color: var(--ink-2); max-width: var(--text); }
+.chart { position: relative; margin-top: 0.9rem; height: 340px; }
+.chart svg { display: block; width: 100%; height: 100%; overflow: visible; touch-action: pan-y; }
+.chart text { font-size: 13px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.chart .label { fill: var(--ink); font-weight: 550; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.chart .on-fill { stroke: none; }
+.chart .grid { stroke: var(--rule); }
+.chart .axis { stroke: var(--rule-strong); }
+.chart .area-data { fill: var(--data); }
+.chart .area-context { fill: var(--context-soft); }
+.chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.chart .line-data { stroke: var(--data); }
+.chart .line-context { stroke: var(--context); }
+.chart .marker { stroke: var(--ink); stroke-dasharray: 3 3; }
+.chart .bar-out { fill: var(--data); }
+.chart .bar-in { fill: var(--context-soft); }
+.chart .bar.active { fill: var(--ink); }
+.chart .cursor { stroke: var(--ink); visibility: hidden; }
+.tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+  padding: 0.5rem 0.7rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+}

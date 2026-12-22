@@ -4,23 +4,16 @@ Personal portfolio site — [databergin.vercel.app](https://databergin.vercel.ap
 
 Built with [Vite](https://vite.dev) and TypeScript. The page that ships is plain HTML, CSS and JS with no runtime dependencies.
 
-## Projects Featured
+## Pages
 
-| Project | Type | Stack |
-|---|---|---|
-| RetroStockPredictor | AI-Assisted | Python, FastAPI, React, PostgreSQL |
-| Betting-Agents | AI-Assisted | FastAPI, React, TypeScript, Claude AI |
-| UFCpredictor | HandCoded | Python, ML, Web Scraping |
-| CompressionZ827 | HandCoded | C, Systems Programming |
-| Rasterizer | HandCoded | C++, Software Rendering |
-| LinkedIn Resume Tailor | AI-Assisted | Chrome Extension, JavaScript, Claude AI |
-| Fee Calculator | HandCoded | React, Python, Recharts |
-| Moltbook Assistant | AI-Assisted | Python, Claude AI, Flask |
-| Portfolio Tracker | AI-Assisted | FastAPI, React, TypeScript, SQLAlchemy |
+- `index.html` is the home page: a lead case study, a table of projects, and contact links.
+- `work/retro-stock-predictor.html` is a case study of RetroStockPredictor's backtest.
+
+To add a case study, create `work/<name>.html`, add it to `input` in `vite.config.ts`, and link it from the project table.
 
 ## Development
 
-Run it locally with Node 20.19+ or 22.12+. Opening `index.html` straight from disk no longer works, because the page loads its script and styles through Vite.
+Use Node 22.18 or newer. The build also runs on Node 20.19, but `npm run lint` and `npm run check` need 22.18+ because the lint rules are TypeScript files that Node loads directly.
 
 ```bash
 npm install
@@ -30,25 +23,20 @@ npm run preview   # serve the production build locally
 npm run check     # lint + typecheck
 ```
 
-- `index.html` holds the markup and `src/` the TypeScript (one module per page feature, wired up in `src/main.ts`). Styles live in `src/styles/`, one file per page section, pulled together by `main.css`.
-- Deployed on Vercel. `vercel.json` pins the Vite preset and the `dist/` output directory.
+Deployed on Vercel. `vercel.json` pins the Vite preset and the `dist/` output directory.
 
-## Design and graphics
+## Design
 
-The page is split into two visual languages that meet at a seam, matching the two kinds of project it shows:
+The site is styled like a data report: white page, one typeface (Inter, self-hosted), thin rules, tables and charts.
 
-- **Forge** (orange and amber) is the hand-coded work: blueprint lines, compass arcs, drifting embers, butt line caps.
-- **Circuit** (violet and cyan) is the AI-assisted work: routed traces, nodes and pulses, round line caps.
+- In charts, blue marks a project's own result and grey marks context. The colours are in `src/styles/tokens.css`.
+- `src/charts.ts` draws the charts as SVG at their real width, so text stays readable on a phone. Each one works with a mouse, touch or the arrow keys. A chart goes wherever an element has a `data-chart` attribute.
+- The text and tables work without JavaScript. The charts need it.
+- `public/og.png` is a 1200x630 picture of the lead chart. Regenerate it if that chart changes.
 
-Where things live:
+## Case study data
 
-- `src/hero-art.ts` draws the hero on a `<canvas>`: a forge half and a circuit half with a seeded trace layout, animated pulses and embers. It pauses off-screen and in a hidden tab, and renders a single still frame when the visitor prefers reduced motion.
-- `src/graphics/*.svg` holds one illustration per project (320×200 viewBox). `src/art.ts` inlines each into the card whose `data-art` attribute matches the file name, and `src/styles/art.css` styles them through a small class vocabulary (strokes, fills, pulses, bars that grow when the card scrolls in). They are plain SVG, so they can be edited by hand.
-- `src/styles/tokens.css` is the palette, type and spacing scale. All three text colours pass WCAG AA contrast on every surface.
-- Fonts (Space Grotesk, Inter, JetBrains Mono) are self-hosted from `@fontsource-variable/*`, Latin subset only, so the page makes no third-party font requests.
-- `public/` holds the favicon, the Apple touch icon and `og.png`, the 1200×630 social preview. `og.png` is a screenshot of the hero, so regenerate it when the hero art changes.
-
-Accessibility: a skip link, labelled landmarks, `aria-pressed` filter buttons and visible focus rings. Animation respects `prefers-reduced-motion` in both CSS and script. Without JavaScript the project cards, skills and contact links still show; only the hero canvas and the typed terminal intro need it.
+Chart data comes from `src/data/backtest.json`, written by `analysis/retro-stock-predictor/audit.py`. The figures in the page text are typed by hand, so check them if you re-run it. The script needs a RetroStockPredictor checkout with its Python dependencies and [this S&P 500 price file](https://raw.githubusercontent.com/plotly/datasets/master/all_stocks_5yr.csv). Usage is at the top of the script.
 
 ## Linting with anti-slop
 
