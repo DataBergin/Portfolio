@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A 90% return that came from one trade | Jack Bergin</title>
+  <meta name="description" content="Why a stock-trading backtest made 7,194 decisions and bought once, and what that says about its 90% return.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jack Bergin">
+  <meta property="og:title" content="A 90% return that came from one trade | Jack Bergin">
+  <meta property="og:description" content="Why a stock-trading backtest made 7,194 decisions and bought once, and what that says about its 90% return.">
+  <meta property="og:url" content="https://databergin.vercel.app/work/retro-stock-predictor.html">
+  <meta property="og:image" content="https://databergin.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Area chart of a $190,517 backtest account: a flat band of cash with one growing NVIDIA position on top.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/main.ts"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to case study</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="site-name" href="/">Jack Bergin</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main" class="study">
+      <div class="study-head">
+        <h1>A 90% return that came from one trade</h1>
+        <p>RetroStockPredictor is a paper-trading system I built with AI assistance. Its backtest nearly doubled the money. This is a closer look at where that gain came from.</p>
+      </div>
+
+      <dl class="key-numbers">
+        <div><dt>backtest return, May 2013 to February 2018</dt><dd>+90.5%</dd></div>
+        <div><dt>return from holding the same six stocks</dt><dd>+502.4%</dd></div>
+        <div><dt>decisions the system made</dt><dd>7,194</dd></div>
+        <div><dt>trades it placed</dt><dd>1</dd></div>
+      </dl>
+
+      <section aria-labelledby="s-result">
+        <h2 id="s-result">Almost all of the gain is one NVIDIA position</h2>
+        <p>On April 10, 2015 the system bought about $10,000 of NVIDIA. It never sold, and the shares were worth $100,527 at the end. The other $89,990 stayed in cash the whole time.</p>
+        <figure class="figure">
+          <p class="figure-title">Value of a $100,000 backtest account, May 2013 to February 2018</p>
+          <div class="chart" data-chart="composition"></div>
+          <figcaption>RetroStockPredictor's own backtester, run daily on Apple, Microsoft, Alphabet, Amazon, NVIDIA and Facebook. Dividends are not included.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="s-how">
+        <h2 id="s-how">How it decides</h2>
+        <p>The project calls its parts agents, but none of them is a language model. Each is a set of rules in Python that scores a stock from -1 (sell) to 1 (buy).</p>
+        <ol>
+          <li><strong>Analysts score the stock.</strong> The technical analyst uses RSI, MACD, Bollinger Bands and moving averages. The sentiment analyst uses recent momentum, volume, volatility and overnight gaps, because news was never connected.</li>
+          <li><strong>The risk manager averages the scores.</strong> It drops anything weaker than 0.3 and shrinks the score when analysts disagree.</li>
+          <li><strong>The CEO makes the call.</strong> It scales the score down by confidence, then applies the 0.3 cutoff again.</li>
+        </ol>
+        <p>The full design also has a fundamentals analyst and an LSTM price model. The backtester uses neither, so these results don't cover them.</p>
+        <figure class="screenshot">
+          <img src="/src/retro-stock-predictor-app.png" width="2290" height="1572" loading="lazy" alt="The app styled as a 1980s Macintosh desktop, with windows for the portfolio, a stock analysis of NVDA reading HOLD, paper trading, a watchlist and a console.">
+          <figcaption>The web app, showing prices from February 7, 2018. It runs a simpler moving-average and RSI rule in the browser, separate from the system tested here.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="s-why">
+        <h2 id="s-why">The cutoff was wider than the scores</h2>
+        <p>Averaging two analysts pulls most scores toward zero. The combined score had a standard deviation of 0.14, so a cutoff of 0.3 sat more than two standard deviations out. It blocked 97% of decisions.</p>
+        <figure class="figure">
+          <p class="figure-title">Combined score for each of the 7,194 decisions</p>
+          <div class="chart" data-chart="histogram"></div>
+          <figcaption>Blue bars passed the first cutoff. Most of those were then blocked by the later steps in the table.</figcaption>
+        </figure>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">What happened to the decision</th><th scope="col" class="num">Count</th><th scope="col" class="num">Share</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Combined score was under 0.3</th><td class="num">6,998</td><td class="num">97.28%</td></tr>
+              <tr><th scope="row">Fell under 0.3 after the CEO scaled it by confidence</th><td class="num">162</td><td class="num">2.25%</td></tr>
+              <tr><th scope="row">Fell under 0.3 because the analysts disagreed</th><td class="num">30</td><td class="num">0.42%</td></tr>
+              <tr><th scope="row">Passed as a sell, but there was nothing to sell</th><td class="num">2</td><td class="num">0.03%</td></tr>
+              <tr><th scope="row">Passed as a buy, both times for NVIDIA</th><td class="num">2</td><td class="num">0.03%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The second buy signal was ignored because the account already held NVIDIA. The pattern isn't special to these six stocks: across 40 others picked at random, 31 never got a single buy signal.</p>
+      </section>
+
+      <section aria-labelledby="s-compare">
+        <h2 id="s-compare">Trading more didn't beat holding</h2>
+        <p>Using only the sentiment analyst, the system traded often and returned 102.9%. Buying all six stocks on day one and doing nothing returned 502.4%, with bigger swings along the way.</p>
+        <figure class="figure">
+          <p class="figure-title">Growth of $100,000</p>
+          <div class="chart" data-chart="comparison"></div>
+        </figure>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Approach</th><th scope="col" class="num">Final value</th><th scope="col" class="num">Return</th><th scope="col" class="num">Worst drop</th><th scope="col" class="num">Buys</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Buy all six and hold</th><td class="num">$602,437</td><td class="num">502.4%</td><td class="num">-16.5%</td><td class="num">6</td></tr>
+              <tr><th scope="row">Sentiment analyst only</th><td class="num">$202,888</td><td class="num">102.9%</td><td class="num">-9.9%</td><td class="num">89</td></tr>
+              <tr><th scope="row">Full system</th><td class="num">$190,517</td><td class="num">90.5%</td><td class="num">-7.3%</td><td class="num">1</td></tr>
+              <tr><th scope="row">Technical analyst only</th><td class="num">$100,000</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">The full system's small drop isn't good risk control. Close to half the account, or more, was always in cash.</p>
+      </section>
+
+      <section aria-labelledby="s-bugs">
+        <h2 id="s-bugs">Two bugs the check turned up</h2>
+        <ul>
+          <li><strong>The win rate counts every purchase as a loss.</strong> In the sentiment-only run, 40 of 72 closed trades made money, which is 55.6%. The report said 24.8%.</li>
+          <li><strong>Stop-losses are calculated but never used.</strong> Each decision carries a 5% stop and a 15% profit target, and the backtester ignores both. With the stop working, NVIDIA would have been sold at a loss on May 8, 2015, four weeks after it was bought, and the 90% return would not exist.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="s-next">
+        <h2 id="s-next">What a fair test needs</h2>
+        <ul>
+          <li>Set the cutoff from the spread of the scores, using earlier data than the test period.</li>
+          <li>Apply the stops, and count wins on closed trades only.</li>
+          <li>Trade at the next day's open. The backtester buys at the same closing price it used to decide.</li>
+          <li>Choose stocks without hindsight. These six are well-known winners, which flatters every row in the table.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="s-method">
+        <h2 id="s-method">Method</h2>
+        <p class="note">Daily prices for February 2013 to February 2018 come from a public S&amp;P 500 dataset. The first 60 trading days only warm up the indicators. Tesla is on the project's watchlist but missing from the data. The strategy code is unchanged, and trades include 0.1% slippage. This analysis and page were made with Claude Code.</p>
+      </section>
+    </main>
+
+    <footer class="contact" id="contact">
+      <h2>Contact</h2>
+      <p>Want to see the code behind a project? Email me and I'll walk you through it.</p>
+      <ul class="contact-links">
+        <li><a href="mailto:Jack.bergin@maine.edu">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/jack-bergin-938823257">LinkedIn</a></li>
+        <li><a href="https://github.com/DataBergin">GitHub</a></li>
+      </ul>
+    </footer>
+  </div>
+</body>
+</html>

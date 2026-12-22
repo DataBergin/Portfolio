@@ -1,0 +1,19 @@
+.study-head { padding: clamp(2.25rem, 6vw, 4rem) 0 2rem; max-width: 800px; }
+.study-head h1 { font-size: clamp(2rem, 4.8vw, 3.1rem); letter-spacing: -0.035em; }
+.study-head p { margin-top: 1.1rem; font-size: 1.15rem; color: var(--ink-2); max-width: var(--text); }
+
+.key-numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); }
+.key-numbers div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 1.1rem 1.25rem 1.1rem 0; }
+.key-numbers dd { font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+.key-numbers dt { color: var(--ink-2); font-size: 0.92rem; line-height: 1.4; }
+
+.study section { padding-top: 3.75rem; }
+.study section > p, .study section > ul, .study section > ol { max-width: var(--text); margin-top: 0.9rem; }
+.study li { margin: 0.5rem 0 0 1.2rem; padding-left: 0.2rem; }
+.study .table-scroll { margin-top: 1.5rem; max-width: 800px; }
+.study .note { font-size: 0.95rem; color: var(--ink-2); }
+
+.screenshot { margin-top: 1.75rem; }
+.screenshot img { border: 1px solid var(--rule); }
+
+@media (max-width: 760px) { .key-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
