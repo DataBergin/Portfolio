@@ -1,4 +1,5 @@
 import backtest from "./data/backtest.json";
+import betting from "./data/betting-agents.json";
 import { queryAll } from "./dom";
 
 type Attributes = Readonly<Record<string, string | number>>;
@@ -220,10 +221,35 @@ function drawHistogram(host: HTMLElement): void {
   addReadout(host, plot, targets, false);
 }
 
+/** Error added by the model over the betting odds, by the size of the edge it claimed. */
+function drawEdgeBands(host: HTMLElement): void {
+  const bands = betting.edgeBands;
+  const plot = createPlot(host, "Dot chart with 95% ranges. The model's extra error over the betting odds rises from 0.001 for claimed edges of 2 to 5 points to 0.082 for edges of 20 points or more.", 12, 46);
+  const y = scale(-0.01, 0.14, plot.bottom, plot.top);
+  const x = scale(0, bands.length, plot.left, plot.right);
+  drawYAxis(plot, [0, 0.05, 0.1], y, (value) => (value === 0 ? "0" : `+${value.toFixed(2)}`));
+
+  const targets = bands.map((band, index) => {
+    const center = x(index + 0.5);
+    add(plot.svg, "line", { class: "range", x1: center, x2: center, y1: y(band.low), y2: y(band.high) });
+    add(plot.svg, "circle", { class: "dot", cx: center, cy: y(band.gap), r: 6 });
+    add(plot.svg, "text", { x: center, y: plot.bottom + 19, "text-anchor": "middle" }, band.label);
+
+    return {
+      x: center,
+      text: `Claimed edge ${band.label} points\nExtra error  ${band.gap.toFixed(4)}\n95% range    ${band.low.toFixed(4)} to ${band.high.toFixed(4)}\n${count.format(band.picks)} picks`,
+    };
+  });
+
+  add(plot.svg, "text", { x: (plot.left + plot.right) / 2, y: plot.bottom + 40, "text-anchor": "middle" }, "Edge the model claimed, in percentage points");
+  addReadout(host, plot, targets, false);
+}
+
 const charts = new Map([
   ["composition", drawComposition],
   ["comparison", drawComparison],
   ["histogram", drawHistogram],
+  ["edge-bands", drawEdgeBands],
 ]);
 
 /** Draws each [data-chart] at its real width, so text stays the same size on a phone. */

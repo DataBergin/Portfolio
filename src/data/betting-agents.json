@@ -1,0 +1,10 @@
+{
+  "source": "betting-agents metrics/edge_scan_output.txt, run 2026-10-19 on 1,390 settled picks. Sign flipped so positive means the model was less accurate than the odds.",
+  "edgeBands": [
+    { "label": "2-5", "picks": 460, "gap": 0.0013, "low": -0.0007, "high": 0.0033 },
+    { "label": "5-8", "picks": 161, "gap": 0.0069, "low": -0.0007, "high": 0.0148 },
+    { "label": "8-12", "picks": 330, "gap": 0.0072, "low": -0.0008, "high": 0.0155 },
+    { "label": "12-20", "picks": 387, "gap": 0.0206, "low": 0.0078, "high": 0.0331 },
+    { "label": "20+", "picks": 52, "gap": 0.0816, "low": 0.0288, "high": 0.1336 }
+  ]
+}

@@ -17,6 +17,8 @@ figcaption { margin-top: 0.7rem; font-size: 0.9rem; line-height: 1.5; color: var
 .chart .bar-out { fill: var(--data); }
 .chart .bar-in { fill: var(--context-soft); }
 .chart .bar.active { fill: var(--ink); }
+.chart .range { stroke: var(--data-soft); stroke-width: 6; stroke-linecap: round; }
+.chart .dot { fill: var(--data); stroke: var(--paper); stroke-width: 2; }
 .chart .cursor { stroke: var(--ink); visibility: hidden; }
 .tooltip {
   position: absolute;

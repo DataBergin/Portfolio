@@ -13,8 +13,7 @@
 .block > p { margin-top: 0.6rem; color: var(--ink-2); max-width: var(--text); }
 .projects { margin-top: 1.5rem; }
 .projects th:first-child { width: 21%; }
-.projects td:nth-child(3) { width: 24%; color: var(--ink-2); }
-.projects td:nth-child(4) { width: 13%; white-space: nowrap; }
+.projects td:nth-child(3) { width: 28%; color: var(--ink-2); }
 
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem 3rem; }
 .about p + p { margin-top: 0.8rem; }
@@ -29,5 +28,5 @@
   .projects tr { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
   .projects th, .projects td { padding: 0; border: 0; }
   .projects td { margin-top: 0.3rem; }
-  .projects td:nth-child(n + 3) { font-size: 0.9rem; color: var(--ink-2); }
+  .projects td:nth-child(3) { font-size: 0.9rem; color: var(--ink-2); }
 }
