@@ -13,10 +13,10 @@
   <meta property="og:title" content="Jack Bergin | CS student and aspiring data scientist">
   <meta property="og:description" content="Computer science student and aspiring data scientist. Projects in sports analytics, fintech, machine learning and systems programming.">
   <meta property="og:url" content="https://databergin.vercel.app/">
-  <meta property="og:image" content="https://databergin.vercel.app/og.png">
+  <meta property="og:image" content="https://databergin.vercel.app/og-legal-search.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Area chart of a $190,517 backtest account: a flat band of cash with one growing NVIDIA position on top.">
+  <meta property="og:image:alt" content="Bar chart: averaging two models scored 0.49, while keeping every pick from three models scored 0.38.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/src/styles/main.css">
   <script type="module" src="/src/main.ts"></script>
@@ -43,18 +43,18 @@
       <section class="lead" aria-labelledby="lead-title">
         <div class="lead-text">
           <div>
-            <p class="lead-project">Case study: RetroStockPredictor</p>
-            <h2 id="lead-title">A 90% return that came from one trade</h2>
+            <p class="lead-project">Case study: Legal Case Search</p>
+            <h2 id="lead-title">Three AI models did worse than one</h2>
           </div>
           <div>
-            <p>The backtest nearly doubled its money. Looking closer, it made 7,194 decisions and bought once. The other $90,000 sat in cash for almost five years.</p>
-            <p class="lead-more"><a href="/work/retro-stock-predictor.html">Read why it barely traded</a></p>
+            <p>Grace Kalonji and I rebuilt two legal search systems with small open models. Keeping every model's picks hurt accuracy. Averaging the best two fixed it.</p>
+            <p class="lead-more"><a href="/work/legal-search.html">Read what changed the score</a></p>
           </div>
         </div>
         <figure class="figure">
-          <p class="figure-title">Value of a $100,000 backtest account, May 2013 to February 2018</p>
-          <div class="chart" data-chart="composition"></div>
-          <figcaption>RetroStockPredictor's own backtester, run daily on Apple, Microsoft, Alphabet, Amazon, NVIDIA and Facebook. Dividends are not included.</figcaption>
+          <p class="figure-title">Accuracy at finding the paragraphs that support a court decision</p>
+          <div class="chart" data-chart="systems"></div>
+          <figcaption>F1 score on the COLIEE 2026 test set, where 1.0 is perfect. We scored our own systems and didn't enter the competition. Published scores come from the teams' papers.</figcaption>
         </figure>
       </section>
 
