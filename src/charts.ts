@@ -1,5 +1,7 @@
 import backtest from "./data/backtest.json";
 import betting from "./data/betting-agents.json";
+import legal from "./data/legal-search.json";
+import ufc from "./data/ufc-styles.json";
 import { queryAll } from "./dom";
 
 type Attributes = Readonly<Record<string, string | number>>;
@@ -245,11 +247,88 @@ function drawEdgeBands(host: HTMLElement): void {
   addReadout(host, plot, targets, false);
 }
 
+interface Bar {
+  readonly name: string;
+  readonly value: number;
+  readonly highlight: boolean;
+}
+
+/** Every value is printed on the chart, so it needs no readout. */
+function drawBars(host: HTMLElement, summary: string, bars: readonly Bar[], longest: number, format: (value: number) => string): void {
+  const plot = createPlot(host, `${summary} ${bars.map((bar) => `${bar.name}: ${format(bar.value)}`).join(". ")}.`, 0, 0);
+  plot.svg.removeAttribute("tabindex");
+  const width = scale(0, longest, 0, plot.right - 46);
+  const row = plot.bottom / bars.length;
+
+  bars.forEach((bar, index) => {
+    const top = index * row;
+    add(plot.svg, "text", { class: bar.highlight ? "label" : "", x: 0, y: top + 14 }, bar.name);
+    add(plot.svg, "rect", { class: bar.highlight ? "bar-out" : "bar-in", x: 0, y: top + 21, width: width(bar.value), height: 15 });
+    add(plot.svg, "text", { class: "label", x: width(bar.value) + 8, y: top + 33 }, format(bar.value));
+  });
+}
+
+function drawSystems(host: HTMLElement): void {
+  const bars = legal.systems.map((system) => ({ name: system.name, value: system.f1, highlight: system.ours }));
+  drawBars(host, "Bar chart of F1 scores.", bars, 0.5, (value) => value.toFixed(2));
+}
+
+function drawStriking(host: HTMLElement): void {
+  const bars = ufc.models.map((model) => ({ name: model.name, value: model.correct, highlight: model.best }));
+  drawBars(host, "Bar chart of the share of fights where the model picked the winner.", bars, 100, (value) => `${Math.round(value)}%`);
+}
+
+/** Win rate of the row style against the column style. Blue is above 50%, grey is below. */
+function drawMatchups(host: HTMLElement): void {
+  const plot = createPlot(host, "Grid of win rates between four fighting styles. Ground control beat all three others, winning 59% to 67% of fights.", 58, 0);
+  plot.svg.removeAttribute("tabindex");
+  const cell = plot.right / ufc.styles.length;
+  const row = (plot.bottom - plot.top) / ufc.styles.length;
+  add(plot.svg, "text", { x: 0, y: 13 }, "Against");
+
+  ufc.styles.forEach((style, column) => {
+    style.split(" ").forEach((word, line) => {
+      add(plot.svg, "text", { class: "label", x: cell * (column + 0.5), y: 32 + line * 16, "text-anchor": "middle" }, word);
+    });
+  });
+
+  ufc.styles.forEach((style, index) => {
+    const top = plot.top + index * row;
+    add(plot.svg, "text", { class: "label", x: 0, y: top + 20 }, style);
+
+    ufc.winRates[index]?.forEach((rate, column) => {
+      const center = cell * (column + 0.5);
+      const middle = top + 28 + (row - 28) / 2;
+
+      add(plot.svg, "rect", {
+        class: rate !== null && rate > 50 ? "cell-above" : "cell-below",
+        "fill-opacity": rate === null ? 0 : Math.min(1, 0.08 + Math.abs(rate - 50) / 22),
+        x: cell * column + 1,
+        y: top + 28,
+        width: cell - 2,
+        height: row - 28,
+      });
+
+      if (rate === null) {
+        add(plot.svg, "text", { x: center, y: middle + 4, "text-anchor": "middle" }, "–");
+
+        return;
+      }
+
+      add(plot.svg, "text", { class: "cell-value", x: center, y: middle - 1, "text-anchor": "middle" }, `${rate}%`);
+      add(plot.svg, "text", { class: "cell-note", x: center, y: middle + 15, "text-anchor": "middle" }, `${count.format(ufc.fights[index]?.[column] ?? 0)} fights`);
+    });
+  });
+}
+
 const charts = new Map([
   ["composition", drawComposition],
   ["comparison", drawComparison],
   ["histogram", drawHistogram],
   ["edge-bands", drawEdgeBands],
+  ["systems", drawSystems],
+  ["striking", drawStriking],
+  ["matchups", drawMatchups],
 ]);
 
 /** Draws each [data-chart] at its real width, so text stays the same size on a phone. */

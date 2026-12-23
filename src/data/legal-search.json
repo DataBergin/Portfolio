@@ -1,0 +1,12 @@
+{
+  "source": "grAceKalonji/coliee_487 README, Task 2 results on the 2026 test set (micro F1).",
+  "systems": [
+    { "name": "DeBERTa alone", "f1": 0.3094, "ours": false },
+    { "name": "All three, keeping every pick", "f1": 0.3778, "ours": false },
+    { "name": "Phi-3.5-mini alone", "f1": 0.4427, "ours": false },
+    { "name": "Qwen3-4B alone", "f1": 0.4504, "ours": false },
+    { "name": "Original system with larger models (published)", "f1": 0.4706, "ours": false },
+    { "name": "2026 competition winner (published)", "f1": 0.4899, "ours": false },
+    { "name": "Qwen3 and Phi averaged, keeping close scores", "f1": 0.4901, "ours": true }
+  ]
+}

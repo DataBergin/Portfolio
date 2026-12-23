@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UFC styles aren't rock, paper, scissors | Jack Bergin</title>
+  <meta name="description" content="A statistics project in R on 5,781 UFC fights. It asks what winners do differently and whether some fighting styles beat others.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jack Bergin">
+  <meta property="og:title" content="UFC styles aren't rock, paper, scissors | Jack Bergin">
+  <meta property="og:description" content="A statistics project in R on 5,781 UFC fights. It asks what winners do differently and whether some fighting styles beat others.">
+  <meta property="og:url" content="https://databergin.vercel.app/work/ufc-styles.html">
+  <meta property="og:image" content="https://databergin.vercel.app/og-ufc-styles.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Grid of win rates between four UFC fighting styles. Ground control won most of its fights against every other style.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/main.ts"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to case study</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="site-name" href="/">Jack Bergin</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main" class="study">
+      <div class="study-head">
+        <h1>UFC styles aren't rock, paper, scissors</h1>
+        <p>Fans say styles make fights: a good matchup can beat a better fighter. For a class project in R, Jake Craig and I tested that on twelve years of UFC results.</p>
+      </div>
+
+      <dl class="key-numbers">
+        <div><dt>fights analyzed, April 2013 to May 2025</dt><dd>5,781</dd></div>
+        <div><dt>fighters grouped by style</dt><dd>915</dd></div>
+        <div><dt>later fights where striking stats identified the winner</dt><dd>79%</dd></div>
+        <div><dt>weight classes where using both striking stats worked best</dt><dd>10 of 10</dd></div>
+      </dl>
+
+      <section aria-labelledby="s-result">
+        <h2 id="s-result">One style won more against everyone</h2>
+        <p>We grouped fighters by eight habits, such as striking pace, takedown attempts and time in control. If styles worked like rock, paper, scissors, each one would beat some styles and lose to others.</p>
+        <figure class="figure">
+          <p class="figure-title">How often the style on the left won</p>
+          <div class="chart" data-chart="matchups"></div>
+          <figcaption>Blue means it won more than half. Covers 2,326 fights between different styles, where both fighters had at least five usable fights.</figcaption>
+        </figure>
+        <p>Fighters who control opponents on the ground had a winning record against every other style. That looks like a group that wins more often, not one that counters a particular opponent.</p>
+        <p>A formal comparison agreed. Knowing each fighter's style explained results a little better than striking alone. Adding an effect for each specific matchup didn't improve the model enough to justify the extra complexity.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">What the model knows</th><th scope="col" class="num">AIC (lower is better)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Striking only</th><td class="num">3,606.7</td></tr>
+              <tr><th scope="row">Striking and each fighter's style</th><td class="num">3,562.3</td></tr>
+              <tr><th scope="row">Striking, styles and specific matchups</th><td class="num">3,570.3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="s-striking">
+        <h2 id="s-striking">Winners land more often and throw more</h2>
+        <p>Before 2023, winners landed 51% of their significant strikes and losers landed 41%. Winners also threw about 2.5 more per minute. The two habits were almost unrelated, so each adds something the other misses.</p>
+        <figure class="figure">
+          <p class="figure-title">Fights where the model identified the winner</p>
+          <div class="chart" data-chart="striking"></div>
+          <figcaption>Models were built on 4,535 fights before 2023 and scored on 1,219 later ones.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="s-choice">
+        <h2 id="s-choice">Why four styles</h2>
+        <p>Four was a judgment call. Two groups separated most cleanly, but they only split strikers from grapplers. Four gave more useful detail, at the cost of more overlap between groups.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Style</th><th scope="col" class="num">Fighters</th><th scope="col" class="num">Average win rate</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Ground control</th><td class="num">69</td><td class="num">63.3%</td></tr>
+              <tr><th scope="row">Mixed grappling</th><td class="num">291</td><td class="num">55.4%</td></tr>
+              <tr><th scope="row">High volume</th><td class="num">397</td><td class="num">51.6%</td></tr>
+              <tr><th scope="row">Body/leg clinch</th><td class="num">158</td><td class="num">49.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="s-limits">
+        <h2 id="s-limits">What this can't tell you</h2>
+        <ul>
+          <li><strong>It doesn't predict upcoming fights.</strong> The striking numbers come from the same fight whose winner the model identifies.</li>
+          <li><strong>Styles include the fights they explain.</strong> A fairer test would build each style only from earlier fights. That's the next step.</li>
+          <li><strong>It doesn't show cause.</strong> Skill, opponents and weight class could explain some of the differences. Some matchups are also small: ground control met body/leg clinch only 73 times.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="s-method">
+        <h2 id="s-method">Method</h2>
+        <p class="note">Styles come from K-means clustering on eight standardized measures, with 50 random starts. Win rate and striking accuracy weren't used to form them. Winners were modeled with logistic regression. The data is a public <a href="https://huggingface.co/datasets/01x3ATM3/UFC_FIGHT_DATA_2013_TO_2025">UFC dataset on Hugging Face</a>. Claude Code drafted this page from our report.</p>
+      </section>
+    </main>
+
+    <footer class="contact" id="contact">
+      <h2>Contact</h2>
+      <p>Want to see the code behind a project? Email me and I'll walk you through it.</p>
+      <ul class="contact-links">
+        <li><a href="mailto:Jack.bergin@maine.edu">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/jack-bergin-938823257">LinkedIn</a></li>
+        <li><a href="https://github.com/DataBergin">GitHub</a></li>
+      </ul>
+    </footer>
+  </div>
+</body>
+</html>
