@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My betting model lost to the market | Jack Bergin</title>
+  <meta name="description" content="A sports betting model scored on 1,390 real predictions. It was less accurate than the odds, and most overconfident when it claimed the biggest edge.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jack Bergin">
+  <meta property="og:title" content="My betting model lost to the market | Jack Bergin">
+  <meta property="og:description" content="A sports betting model scored on 1,390 real predictions. It was less accurate than the odds, and most overconfident when it claimed the biggest edge.">
+  <meta property="og:url" content="https://databergin.vercel.app/work/betting-agents.html">
+  <meta property="og:image" content="https://databergin.vercel.app/og-betting-agents.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dot chart: the model's extra error over the betting odds grows with the edge it claimed.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/main.ts"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to case study</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="site-name" href="/">Jack Bergin</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main" class="study">
+      <div class="study-head">
+        <h1>My betting model lost to the market</h1>
+        <p>Betting-Agents predicts games, logs its picks before the results are known, and scores itself afterward. The record shows that the betting odds were more accurate than the model.</p>
+      </div>
+
+      <dl class="key-numbers">
+        <div><dt>predictions logged, then settled by real results</dt><dd>1,390</dd></div>
+        <div><dt>average chance of winning the model gave its game picks</dt><dd>58.2%</dd></div>
+        <div><dt>how often those picks won</dt><dd>47.6%</dd></div>
+        <div><dt>weight the model earned when blended with the odds</dt><dd>0%</dd></div>
+      </dl>
+
+      <section aria-labelledby="s-result">
+        <h2 id="s-result">The bigger the edge it claimed, the worse it did</h2>
+        <p>An edge is the gap between the model's probability and the one implied by the odds. A big edge should mean a good bet. Here it was a sign that the model was off.</p>
+        <figure class="figure">
+          <p class="figure-title">How much less accurate the model was than the betting odds</p>
+          <div class="chart" data-chart="edge-bands"></div>
+          <figcaption>Difference in Brier score, a measure of prediction error, on 1,390 settled picks from June to October 2026. Zero means the model matched the odds, and higher is worse. Pale bars show the 95% range.</figcaption>
+        </figure>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Claimed edge</th><th scope="col" class="num">Picks</th><th scope="col" class="num">Model error</th><th scope="col" class="num">Odds error</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2 to 5 points</th><td class="num">460</td><td class="num">0.2329</td><td class="num">0.2316</td></tr>
+              <tr><th scope="row">5 to 8 points</th><td class="num">161</td><td class="num">0.2432</td><td class="num">0.2364</td></tr>
+              <tr><th scope="row">8 to 12 points</th><td class="num">330</td><td class="num">0.2449</td><td class="num">0.2377</td></tr>
+              <tr><th scope="row">12 to 20 points</th><td class="num">387</td><td class="num">0.2661</td><td class="num">0.2454</td></tr>
+              <tr><th scope="row">20 points or more</th><td class="num">52</td><td class="num">0.3328</td><td class="num">0.2518</td></tr>
+              <tr><th scope="row">All picks</th><td class="num">1,390</td><td class="num">0.2499</td><td class="num">0.2382</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>For the three smaller groups, the difference could be chance. For the two larger ones and for all picks together, it isn't.</p>
+      </section>
+
+      <section aria-labelledby="s-claude">
+        <h2 id="s-claude">Where Claude fits in</h2>
+        <p>For each NBA game, five Claude agents read the same data and argue about it. They cover statistics, betting markets, matchups, injuries and risk.</p>
+        <ol>
+          <li><strong>Round one:</strong> each agent makes a pick on its own, or says not to bet.</li>
+          <li><strong>Round two:</strong> each agent reads the others' arguments, then supports, objects or changes its mind.</li>
+          <li><strong>Decision:</strong> ordinary code counts the votes and enforces the risk agent's veto, so the final step is predictable.</li>
+        </ol>
+        <p>Code also checks each answer. If Claude picks a bet that isn't on the list, the agent's rule-based pick is used instead. The debate appears on the NBA page and doesn't decide which bets are logged. The MLB and NFL debates use rules only.</p>
+      </section>
+
+      <section aria-labelledby="s-failure">
+        <h2 id="s-failure">Most Claude calls could fail without anyone noticing</h2>
+        <p>A full night of NBA games sends 100 Claude calls at once. If a call takes over 15 seconds, the agent falls back to its rules. That keeps the page working, but it also hides the failure.</p>
+        <p>In a simulation of a small server, 74 of the 100 calls timed out while waiting for a free worker. Giving Claude calls their own pool of 24 workers fixed it.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Full night of games, simulated</th><th scope="col" class="num">Before</th><th scope="col" class="num">After</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Claude calls that timed out</th><td class="num">74 of 100</td><td class="num">0 of 100</td></tr>
+              <tr><th scope="row">Time for the debate</th><td class="num">34 seconds</td><td class="num">24.7 seconds</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The same check found that prompt caching, which should make repeated input cheaper, wasn't saving anything. A full night used about 153,000 input tokens and 30,000 output tokens.</p>
+      </section>
+
+      <section aria-labelledby="s-team">
+        <h2 id="s-team">Claude also works on the code, with limits</h2>
+        <p>One scheduled Claude agent picks a task from the backlog and opens a pull request. A second one reviews it. They can merge routine changes themselves, but changes to the core betting math wait for a person.</p>
+        <p>The rules come from real mistakes. In August 2026, a change built on old code quietly undid a fix to bet sizing, and every test still passed. One example bet went from the correct 0.90 units back to 1.20. Agents now have to update to the latest code and test again before merging.</p>
+      </section>
+
+      <section aria-labelledby="s-price">
+        <h2 id="s-price">Looking for better prices instead</h2>
+        <p>Since the model couldn't beat the odds, the project now looks for one sportsbook offering a better price than a sharper one. In a replay of past NFL odds, one rule found 54 bets priced about 1.8% to 1.95% better than fair value when betting closed.</p>
+        <p>That's promising, not proven. It covers 12 weeks of one season, and the same rule found nothing reliable in the NBA or MLB. It's now being tracked on new games with no money staked.</p>
+      </section>
+
+      <section aria-labelledby="s-next">
+        <h2 id="s-next">What hasn't been tested</h2>
+        <ul>
+          <li><strong>Whether the Claude debate helps.</strong> Nobody has compared it with the rule-based version on the same games. That's the biggest open question.</li>
+          <li><strong>Picks the model passed on.</strong> Only picks that cleared a minimum edge were logged, so this doesn't measure the model on every game.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="s-method">
+        <h2 id="s-method">Method</h2>
+        <p class="note">Accuracy figures come from the project's own log on October 19, 2026. No pick was logged after its game's date. The odds include the sportsbook's margin. Ranges come from resampling the picks 3,000 times. About 280 picks that were void or awaiting manual review are left out. The 58.2%, 47.6% and 0% figures come from an October 29 report on 651 game picks, which excludes player props. The project was built with AI assistance, and Claude Code drafted this page from its records.</p>
+      </section>
+    </main>
+
+    <footer class="contact" id="contact">
+      <h2>Contact</h2>
+      <p>Want to see the code behind a project? Email me and I'll walk you through it.</p>
+      <ul class="contact-links">
+        <li><a href="mailto:Jack.bergin@maine.edu">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/jack-bergin-938823257">LinkedIn</a></li>
+        <li><a href="https://github.com/DataBergin">GitHub</a></li>
+      </ul>
+    </footer>
+  </div>
+</body>
+</html>

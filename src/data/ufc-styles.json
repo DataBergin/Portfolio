@@ -1,0 +1,21 @@
+{
+  "source": "Styles Make Fights (Bergin and Craig), figures 1 and 3.",
+  "models": [
+    { "name": "Pace only", "correct": 71.0, "best": false },
+    { "name": "Accuracy only", "correct": 72.6, "best": false },
+    { "name": "Both together", "correct": 78.7, "best": true }
+  ],
+  "styles": ["Ground control", "Mixed grappling", "High volume", "Body/leg clinch"],
+  "winRates": [
+    [null, 59, 62, 67],
+    [41, null, 51, 56],
+    [38, 49, null, 51],
+    [33, 44, 49, null]
+  ],
+  "fights": [
+    [20, 204, 199, 73],
+    [204, 417, 1004, 357],
+    [199, 1004, 940, 489],
+    [73, 357, 489, 105]
+  ]
+}

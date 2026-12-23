@@ -1,4 +1,8 @@
+import arxiv from "./data/arxiv-search.json";
 import backtest from "./data/backtest.json";
+import betting from "./data/betting-agents.json";
+import legal from "./data/legal-search.json";
+import ufc from "./data/ufc-styles.json";
 import { queryAll } from "./dom";
 
 type Attributes = Readonly<Record<string, string | number>>;
@@ -220,10 +224,118 @@ function drawHistogram(host: HTMLElement): void {
   addReadout(host, plot, targets, false);
 }
 
+/** Error added by the model over the betting odds, by the size of the edge it claimed. */
+function drawEdgeBands(host: HTMLElement): void {
+  const bands = betting.edgeBands;
+  const plot = createPlot(host, "Dot chart with 95% ranges. The model's extra error over the betting odds rises from 0.001 for claimed edges of 2 to 5 points to 0.082 for edges of 20 points or more.", 12, 46);
+  const y = scale(-0.01, 0.14, plot.bottom, plot.top);
+  const x = scale(0, bands.length, plot.left, plot.right);
+  drawYAxis(plot, [0, 0.05, 0.1], y, (value) => (value === 0 ? "0" : `+${value.toFixed(2)}`));
+
+  const targets = bands.map((band, index) => {
+    const center = x(index + 0.5);
+    add(plot.svg, "line", { class: "range", x1: center, x2: center, y1: y(band.low), y2: y(band.high) });
+    add(plot.svg, "circle", { class: "dot", cx: center, cy: y(band.gap), r: 6 });
+    add(plot.svg, "text", { x: center, y: plot.bottom + 19, "text-anchor": "middle" }, band.label);
+
+    return {
+      x: center,
+      text: `Claimed edge ${band.label} points\nExtra error  ${band.gap.toFixed(4)}\n95% range    ${band.low.toFixed(4)} to ${band.high.toFixed(4)}\n${count.format(band.picks)} picks`,
+    };
+  });
+
+  add(plot.svg, "text", { x: (plot.left + plot.right) / 2, y: plot.bottom + 40, "text-anchor": "middle" }, "Edge the model claimed, in percentage points");
+  addReadout(host, plot, targets, false);
+}
+
+interface Bar {
+  readonly name: string;
+  readonly value: number;
+  readonly highlight: boolean;
+}
+
+/** Every value is printed on the chart, so it needs no readout. */
+function drawBars(host: HTMLElement, summary: string, bars: readonly Bar[], longest: number, format: (value: number) => string): void {
+  const plot = createPlot(host, `${summary} ${bars.map((bar) => `${bar.name}: ${format(bar.value)}`).join(". ")}.`, 0, 0);
+  plot.svg.removeAttribute("tabindex");
+  const width = scale(0, longest, 0, plot.right - 46);
+  const row = plot.bottom / bars.length;
+
+  bars.forEach((bar, index) => {
+    const top = index * row;
+    add(plot.svg, "text", { class: bar.highlight ? "label" : "", x: 0, y: top + 14 }, bar.name);
+    add(plot.svg, "rect", { class: bar.highlight ? "bar-out" : "bar-in", x: 0, y: top + 21, width: width(bar.value), height: 15 });
+    add(plot.svg, "text", { class: "label", x: width(bar.value) + 8, y: top + 33 }, format(bar.value));
+  });
+}
+
+function drawSystems(host: HTMLElement): void {
+  const bars = legal.systems.map((system) => ({ name: system.name, value: system.f1, highlight: system.ours }));
+  drawBars(host, "Bar chart of F1 scores.", bars, 0.5, (value) => value.toFixed(2));
+}
+
+function drawSearch(host: HTMLElement): void {
+  const bars = arxiv.systems.map((system) => ({ name: system.name, value: system.score, highlight: system.best }));
+  drawBars(host, "Bar chart of nDCG@5 scores.", bars, 0.65, (value) => value.toFixed(2));
+}
+
+function drawStriking(host: HTMLElement): void {
+  const bars = ufc.models.map((model) => ({ name: model.name, value: model.correct, highlight: model.best }));
+  drawBars(host, "Bar chart of the share of fights where the model picked the winner.", bars, 100, (value) => `${Math.round(value)}%`);
+}
+
+/** Win rate of the row style against the column style. Blue is above 50%, grey is below. */
+function drawMatchups(host: HTMLElement): void {
+  const plot = createPlot(host, "Grid of win rates between four fighting styles. Ground control beat all three others, winning 59% to 67% of fights.", 58, 0);
+  plot.svg.removeAttribute("tabindex");
+  const cell = plot.right / ufc.styles.length;
+  const row = (plot.bottom - plot.top) / ufc.styles.length;
+  add(plot.svg, "text", { x: 0, y: 13 }, "Against");
+
+  ufc.styles.forEach((style, column) => {
+    style.split(" ").forEach((word, line) => {
+      add(plot.svg, "text", { class: "label", x: cell * (column + 0.5), y: 32 + line * 16, "text-anchor": "middle" }, word);
+    });
+  });
+
+  ufc.styles.forEach((style, index) => {
+    const top = plot.top + index * row;
+    add(plot.svg, "text", { class: "label", x: 0, y: top + 20 }, style);
+
+    ufc.winRates[index]?.forEach((rate, column) => {
+      const center = cell * (column + 0.5);
+      const middle = top + 28 + (row - 28) / 2;
+
+      add(plot.svg, "rect", {
+        class: rate !== null && rate > 50 ? "cell-above" : "cell-below",
+        "fill-opacity": rate === null ? 0 : Math.min(1, 0.08 + Math.abs(rate - 50) / 22),
+        x: cell * column + 1,
+        y: top + 28,
+        width: cell - 2,
+        height: row - 28,
+      });
+
+      if (rate === null) {
+        add(plot.svg, "text", { x: center, y: middle + 4, "text-anchor": "middle" }, "–");
+
+        return;
+      }
+
+      add(plot.svg, "text", { class: "cell-value", x: center, y: middle - 1, "text-anchor": "middle" }, `${rate}%`);
+      add(plot.svg, "text", { class: "cell-note", x: center, y: middle + 15, "text-anchor": "middle" }, `${count.format(ufc.fights[index]?.[column] ?? 0)} fights`);
+    });
+  });
+}
+
 const charts = new Map([
   ["composition", drawComposition],
   ["comparison", drawComparison],
   ["histogram", drawHistogram],
+  ["edge-bands", drawEdgeBands],
+  ["systems", drawSystems],
+  ["search", drawSearch],
+  ["striking", drawStriking],
+  ["matchups", drawMatchups],
 ]);
 
 /** Draws each [data-chart] at its real width, so text stays the same size on a phone. */

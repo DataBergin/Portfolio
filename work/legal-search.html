@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three AI models did worse than one | Jack Bergin</title>
+  <meta name="description" content="A team project on finding the legal cases a court decision relies on. Combining three language models hurt accuracy until we changed how their answers were merged.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jack Bergin">
+  <meta property="og:title" content="Three AI models did worse than one | Jack Bergin">
+  <meta property="og:description" content="A team project on finding the legal cases a court decision relies on. Combining three language models hurt accuracy until we changed how their answers were merged.">
+  <meta property="og:url" content="https://databergin.vercel.app/work/legal-search.html">
+  <meta property="og:image" content="https://databergin.vercel.app/og-legal-search.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bar chart: averaging two models scored 0.49, while keeping every pick from three models scored 0.38.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/main.ts"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to case study</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="site-name" href="/">Jack Bergin</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main" class="study">
+      <div class="study-head">
+        <h1>Three AI models did worse than one</h1>
+        <p>COLIEE is a yearly competition in legal search. For a class project, Grace Kalonji and I rebuilt two of its 2026 systems with small open models, found where they failed, and improved both.</p>
+      </div>
+
+      <dl class="key-numbers">
+        <div><dt>score after changing how the models are combined</dt><dd>0.49</dd></div>
+        <div><dt>score when keeping every model's picks</dt><dd>0.38</dd></div>
+        <div><dt>test cases for matching paragraphs</dt><dd>100</dd></div>
+        <div><dt>largest model used, in parameters</dt><dd>4 billion</dd></div>
+      </dl>
+
+      <section aria-labelledby="s-result">
+        <h2 id="s-result">Combining models only helped with the right rule</h2>
+        <p>Given a statement from a court decision and a case it cites, the task is to find the paragraphs that support the statement. The system we rebuilt asks three models and keeps anything that any of them picks.</p>
+        <figure class="figure">
+          <p class="figure-title">Accuracy at finding the supporting paragraphs</p>
+          <div class="chart" data-chart="systems"></div>
+          <figcaption>F1 score on the 2026 test set, where 1.0 is perfect. It counts both wrong picks and missed ones. Published scores come from the teams' papers.</figcaption>
+        </figure>
+        <p>With small models, that rule kept too much: about six paragraphs per case when only three were right. One model, DeBERTa, made most of the wrong picks that no other model agreed with.</p>
+        <p>The better rule drops DeBERTa, averages the other two, and keeps paragraphs that score close to the best one. It beat the original rule by 0.11, more than chance would explain. Its smaller lead over Qwen3 alone could still be chance.</p>
+      </section>
+
+      <section aria-labelledby="s-cases">
+        <h2 id="s-cases">A language model worked best as a second opinion</h2>
+        <p>The other task is to find which earlier cases a decision cites, with the citations hidden. Keyword search narrows the list, then a classifier picks the answers.</p>
+        <p>Most of the missed cases were already on the list but ranked too low. So we had a language model read each likely match and score it.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">System</th><th scope="col" class="num">F1 on the test set</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Published system</th><td class="num">0.413</td></tr>
+              <tr><th scope="row">Our rebuild</th><td class="num">0.420</td></tr>
+              <tr><th scope="row">A different ranking method (LambdaMART)</th><td class="num">0.383</td></tr>
+              <tr><th scope="row">Our rebuild plus the language model's score</th><td class="num">0.437</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The gain is small but unlikely to be chance. The language model helped only when its score counted a little. In tuning, relying on it alone dropped the score from 0.37 to 0.30.</p>
+      </section>
+
+      <section aria-labelledby="s-role">
+        <h2 id="s-role">Who did what</h2>
+        <ul>
+          <li><strong>Me:</strong> the first versions of both rebuilt systems, the data checks, fixes to the scoring code, automatic tests and the one-command setup.</li>
+          <li><strong>Grace Kalonji:</strong> the keyword search, getting the paragraph system running on small models, both improvements, the failure analysis and the significance tests.</li>
+        </ul>
+        <p>This split comes from the project's commit history. The code is <a href="https://github.com/grAceKalonji/coliee_487">on GitHub</a>.</p>
+      </section>
+
+      <section aria-labelledby="s-limits">
+        <h2 id="s-limits">What to keep in mind</h2>
+        <ul>
+          <li><strong>We didn't enter the competition.</strong> We scored our systems ourselves using the test answers, so matching the winner's 0.49 isn't an official result.</li>
+          <li><strong>The merge rule was tuned on only 33 cases.</strong> We chose cases with several right answers because we knew the test set had more of them. The same search on all 185 tuning cases scored 0.39.</li>
+          <li><strong>The citation task is easier than real search.</strong> Every case in the test pool is cited by at least one decision, and most of the language model's gain depends on that.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="s-method">
+        <h2 id="s-method">Method</h2>
+        <p class="note">Settings were chosen on separate tuning data. We compared systems with a randomization test of 10,000 rounds and corrected for testing several at once. After correction, p = 0.015 for the merge rule and p = 0.028 for the language model's score. The case text is licensed, so none of it appears here. Claude Code drafted this page from the project's public README and commit history.</p>
+      </section>
+    </main>
+
+    <footer class="contact" id="contact">
+      <h2>Contact</h2>
+      <p>Want to see the code behind a project? Email me and I'll walk you through it.</p>
+      <ul class="contact-links">
+        <li><a href="mailto:Jack.bergin@maine.edu">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/jack-bergin-938823257">LinkedIn</a></li>
+        <li><a href="https://github.com/DataBergin">GitHub</a></li>
+      </ul>
+    </footer>
+  </div>
+</body>
+</html>
