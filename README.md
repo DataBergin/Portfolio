@@ -6,7 +6,7 @@ Built with [Vite](https://vite.dev) and TypeScript. The page that ships is plain
 
 ## Pages
 
-- `index.html` is the home page: a lead case study, the other case studies with their main charts, two smaller projects, and contact links.
+- `index.html` is the home page: a lead case study, the other case studies with their main charts, three smaller projects, and contact links.
 - `work/retro-stock-predictor.html` is a case study of RetroStockPredictor's backtest.
 - `work/betting-agents.html` is a case study of Betting-Agents, a betting model scored against the odds.
 - `work/arxiv-search.html` is a case study of searching arXiv papers with keyword, neural and language models. The home page features it.

@@ -20,7 +20,7 @@
 .project-name, .project-tools { color: var(--ink-2); font-size: 0.95rem; }
 .project-tools { margin-top: 0.8rem; }
 .other-title { padding-top: 2.25rem; border-top: 1px solid var(--rule-strong); }
-.other-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 3rem; margin-top: 1.25rem; }
+.other-projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem 2.5rem; margin-top: 1.25rem; }
 .other-projects dt { font-weight: 600; }
 
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem 3rem; }
