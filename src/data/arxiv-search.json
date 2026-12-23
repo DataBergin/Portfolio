@@ -1,0 +1,11 @@
+{
+  "source": "Part 3 results sheet, paragraph-level nDCG@5 on the 250 Study queries.",
+  "systems": [
+    { "name": "Language model writes an answer to search with", "score": 0.379, "best": false },
+    { "name": "Keyword search (BM25)", "score": 0.419, "best": false },
+    { "name": "Language model writes questions for each paragraph", "score": 0.497, "best": false },
+    { "name": "Neural search with no language model (SPLADE)", "score": 0.5, "best": false },
+    { "name": "All three language model steps together", "score": 0.604, "best": false },
+    { "name": "Language model judges the results", "score": 0.613, "best": true }
+  ]
+}

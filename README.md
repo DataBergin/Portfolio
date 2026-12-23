@@ -9,6 +9,7 @@ Built with [Vite](https://vite.dev) and TypeScript. The page that ships is plain
 - `index.html` is the home page: a lead case study, a table of projects, and contact links.
 - `work/retro-stock-predictor.html` is a case study of RetroStockPredictor's backtest.
 - `work/betting-agents.html` is a case study of Betting-Agents, a betting model scored against the odds.
+- `work/arxiv-search.html` is a case study of searching arXiv papers with keyword, neural and language models. The home page features it.
 - `work/legal-search.html` is a case study of a team project on the COLIEE 2026 legal search tasks.
 - `work/ufc-styles.html` is a case study of a statistics project on UFC fighting styles, done in R.
 
@@ -35,13 +36,13 @@ The site is styled like a data report: white page, one typeface (Inter, self-hos
 - In charts, blue marks a project's own result and grey marks context. The colours are in `src/styles/tokens.css`.
 - `src/charts.ts` draws the charts as SVG at their real width, so text stays readable on a phone. Each one works with a mouse, touch or the arrow keys. A chart goes wherever an element has a `data-chart` attribute.
 - The text and tables work without JavaScript. The charts need it.
-- `public/og.png`, `public/og-betting-agents.png`, `public/og-legal-search.png` and `public/og-ufc-styles.png` are 1200x630 pictures of the lead charts. Regenerate them if those charts change.
+- `public/og.png`, `public/og-arxiv-search.png`, `public/og-betting-agents.png`, `public/og-legal-search.png` and `public/og-ufc-styles.png` are 1200x630 pictures of the lead charts. Regenerate them if those charts change.
 
 ## Case study data
 
 Chart data comes from `src/data/backtest.json`, written by `analysis/retro-stock-predictor/audit.py`. The figures in the page text are typed by hand, so check them if you re-run it. The script needs a RetroStockPredictor checkout with its Python dependencies and [this S&P 500 price file](https://raw.githubusercontent.com/plotly/datasets/master/all_stocks_5yr.csv). Usage is at the top of the script.
 
-The Betting-Agents figures are copied from that project's private repo (`metrics/` and `context/HISTORY.md`), so they can't be reproduced from here. The legal search figures come from the README of [coliee_487](https://github.com/grAceKalonji/coliee_487). The UFC figures come from the project's report, which isn't in this repo.
+The Betting-Agents figures are copied from that project's private repo (`metrics/` and `context/HISTORY.md`), so they can't be reproduced from here. The legal search figures come from the README of [coliee_487](https://github.com/grAceKalonji/coliee_487). The UFC and arXiv search figures come from those projects' reports, slides and results sheet, which aren't in this repo.
 
 ## Linting with anti-slop
 

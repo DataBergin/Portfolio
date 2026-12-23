@@ -24,6 +24,7 @@ figcaption { margin-top: 0.7rem; font-size: 0.9rem; line-height: 1.5; color: var
 .chart .cell-value { fill: var(--ink); font-size: 15px; font-weight: 600; }
 .chart .cell-note { fill: var(--ink); font-size: 12px; }
 .chart[data-chart="matchups"] { height: 440px; }
+.chart[data-chart="search"] { height: 292px; }
 .chart[data-chart="striking"] { height: 146px; }
 .chart .cursor { stroke: var(--ink); visibility: hidden; }
 .tooltip {

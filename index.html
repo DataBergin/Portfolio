@@ -13,10 +13,10 @@
   <meta property="og:title" content="Jack Bergin | CS student and aspiring data scientist">
   <meta property="og:description" content="Computer science student and aspiring data scientist. Projects in sports analytics, fintech, machine learning and systems programming.">
   <meta property="og:url" content="https://databergin.vercel.app/">
-  <meta property="og:image" content="https://databergin.vercel.app/og-legal-search.png">
+  <meta property="og:image" content="https://databergin.vercel.app/og-arxiv-search.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Bar chart: averaging two models scored 0.49, while keeping every pick from three models scored 0.38.">
+  <meta property="og:image:alt" content="Bar chart: search scored 0.61 when a language model judged the results and 0.38 when it wrote an answer to search with.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/src/styles/main.css">
   <script type="module" src="/src/main.ts"></script>
@@ -43,18 +43,18 @@
       <section class="lead" aria-labelledby="lead-title">
         <div class="lead-text">
           <div>
-            <p class="lead-project">Case study: Legal Case Search</p>
-            <h2 id="lead-title">Three AI models did worse than one</h2>
+            <p class="lead-project">Case study: arXiv Paper Search</p>
+            <h2 id="lead-title">AI improved search by judging, not writing</h2>
           </div>
           <div>
-            <p>Grace Kalonji and I rebuilt two legal search systems with small open models. Keeping every model's picks hurt accuracy. Averaging the best two fixed it.</p>
-            <p class="lead-more"><a href="/work/legal-search.html">Read what changed the score</a></p>
+            <p>Grace Kalonji and I gave a language model three different jobs in a search engine for scientific papers. Only one of them made the results better.</p>
+            <p class="lead-more"><a href="/work/arxiv-search.html">Read what worked and what didn't</a></p>
           </div>
         </div>
         <figure class="figure">
-          <p class="figure-title">Accuracy at finding the paragraphs that support a court decision</p>
-          <div class="chart" data-chart="systems"></div>
-          <figcaption>F1 score on the COLIEE 2026 test set, where 1.0 is perfect. We scored our own systems and didn't enter the competition. Published scores come from the teams' papers.</figcaption>
+          <p class="figure-title">Quality of the top five results</p>
+          <div class="chart" data-chart="search"></div>
+          <figcaption>nDCG@5 for finding the right paragraph, averaged over 250 questions. 1.0 is perfect.</figcaption>
         </figure>
       </section>
 
@@ -64,11 +64,11 @@
           <table>
             <thead><tr><th scope="col">Project</th><th scope="col">What it does</th><th scope="col">Built with</th></tr></thead>
             <tbody>
+            <tr><th scope="row"><a href="/work/arxiv-search.html">arXiv Paper Search</a></th><td>Searches 34,308 scientific papers. Compares keyword search, neural models I fine-tuned, and three ways to add a language model.</td><td>Python, PyTorch, SPLADE, Qwen3</td></tr>
             <tr><th scope="row"><a href="/work/legal-search.html">Legal Case Search</a></th><td>Finds the court cases a decision relies on, using small open language models. Team project on the COLIEE 2026 competition tasks.</td><td>Python, PyTorch, Qwen3, BM25</td></tr>
             <tr><th scope="row"><a href="/work/ufc-styles.html">UFC Fighting Styles</a></th><td>Groups 915 UFC fighters by how they fight, then tests whether some styles beat others. Class project with Jake Craig.</td><td>R, Quarto, K-means, logistic regression</td></tr>
             <tr><th scope="row"><a href="/work/betting-agents.html">Betting-Agents</a></th><td>Tests sports betting models for the NBA, NFL, MLB and soccer against real odds. Five Claude agents debate each NBA game.</td><td>Python, React, TypeScript, Claude</td></tr>
             <tr><th scope="row"><a href="/work/retro-stock-predictor.html">RetroStockPredictor</a></th><td>Paper-trading system where rule-based analysts vote on a stock and a risk manager can veto the trade.</td><td>Python, FastAPI, PostgreSQL</td></tr>
-            <tr><th scope="row">arXiv Paper Search</th><td>Searches 34,308 scientific papers. Compares keyword search with two neural models I fine-tuned, MiniLM and SPLADE.</td><td>Python, PyTorch, SPLADE, BM25</td></tr>
             <tr><th scope="row">UFCpredictor</th><td>Scrapes fighter and event data, then builds win-probability models from fight history, striking stats and physical attributes.</td><td>Python, web scraping, ML</td></tr>
             <tr><th scope="row">AccessiSearch</th><td>Web search that re-ranks results by how accessible each page is, with checks for screen readers, low vision, dyslexia and more.</td><td>Python, Flask, BeautifulSoup</td></tr>
             <tr><th scope="row">Rasterizer</th><td>Software renderer with triangle rasterization, Z-buffering and texture mapping. Runs on the CPU with no graphics API.</td><td>C++, linear algebra</td></tr>

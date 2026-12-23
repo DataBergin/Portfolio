@@ -1,3 +1,4 @@
+import arxiv from "./data/arxiv-search.json";
 import backtest from "./data/backtest.json";
 import betting from "./data/betting-agents.json";
 import legal from "./data/legal-search.json";
@@ -273,6 +274,11 @@ function drawSystems(host: HTMLElement): void {
   drawBars(host, "Bar chart of F1 scores.", bars, 0.5, (value) => value.toFixed(2));
 }
 
+function drawSearch(host: HTMLElement): void {
+  const bars = arxiv.systems.map((system) => ({ name: system.name, value: system.score, highlight: system.best }));
+  drawBars(host, "Bar chart of nDCG@5 scores.", bars, 0.65, (value) => value.toFixed(2));
+}
+
 function drawStriking(host: HTMLElement): void {
   const bars = ufc.models.map((model) => ({ name: model.name, value: model.correct, highlight: model.best }));
   drawBars(host, "Bar chart of the share of fights where the model picked the winner.", bars, 100, (value) => `${Math.round(value)}%`);
@@ -327,6 +333,7 @@ const charts = new Map([
   ["histogram", drawHistogram],
   ["edge-bands", drawEdgeBands],
   ["systems", drawSystems],
+  ["search", drawSearch],
   ["striking", drawStriking],
   ["matchups", drawMatchups],
 ]);

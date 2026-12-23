@@ -4,7 +4,7 @@ import { defineConfig } from "vite";
 export default defineConfig({
   build: {
     rollupOptions: {
-      input: ["index.html", "work/betting-agents.html", "work/legal-search.html", "work/retro-stock-predictor.html", "work/ufc-styles.html"],
+      input: ["index.html", "work/arxiv-search.html", "work/betting-agents.html", "work/legal-search.html", "work/retro-stock-predictor.html", "work/ufc-styles.html"],
     },
   },
 });

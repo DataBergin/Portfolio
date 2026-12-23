@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI improved search by judging, not writing | Jack Bergin</title>
+  <meta name="description" content="Three ways to add a language model to a search engine for 34,308 scientific papers. Only judging the results made them better.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jack Bergin">
+  <meta property="og:title" content="AI improved search by judging, not writing | Jack Bergin">
+  <meta property="og:description" content="Three ways to add a language model to a search engine for 34,308 scientific papers. Only judging the results made them better.">
+  <meta property="og:url" content="https://databergin.vercel.app/work/arxiv-search.html">
+  <meta property="og:image" content="https://databergin.vercel.app/og-arxiv-search.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bar chart: search scored 0.61 when a language model judged the results and 0.38 when it wrote an answer to search with.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/main.ts"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to case study</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="site-name" href="/">Jack Bergin</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main" class="study">
+      <div class="study-head">
+        <h1>AI improved search by judging, not writing</h1>
+        <p>For a class on information retrieval, I worked on a search engine for 34,308 scientific papers from arXiv. In the last stage, Grace Kalonji and I tested three ways to add a language model.</p>
+      </div>
+
+      <dl class="key-numbers">
+        <div><dt>paragraphs to search</dt><dd>2.3 million</dd></div>
+        <div><dt>questions used to score each system</dt><dd>250</dd></div>
+        <div><dt>questions with a right answer ranked first, before judging</dt><dd>133</dd></div>
+        <div><dt>questions with a right answer ranked first, after judging</dt><dd>177</dd></div>
+      </dl>
+
+      <section aria-labelledby="s-result">
+        <h2 id="s-result">Only one of the three jobs helped</h2>
+        <p>Each test started from the same neural search model and gave Qwen3, a small open language model, one job.</p>
+        <figure class="figure">
+          <p class="figure-title">Quality of the top five results</p>
+          <div class="chart" data-chart="search"></div>
+          <figcaption>nDCG@5 for finding the right paragraph, averaged over 250 questions. 1.0 is perfect, and right answers count for more when they rank higher.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Writing an answer to search with:</strong> this hurt. It improved 33 questions and made 92 worse. The model hadn't seen the papers, so it added general words that pulled the search off topic.</li>
+          <li><strong>Writing questions for each paragraph:</strong> this made no real difference. The search model already adds related words by itself.</li>
+          <li><strong>Judging the results:</strong> this helped a lot. The model read each question next to 100 results and reordered them. It improved 100 questions and made 22 worse.</li>
+        </ul>
+        <p>Using all three together scored about the same as judging alone.</p>
+      </section>
+
+      <section aria-labelledby="s-neural">
+        <h2 id="s-neural">Neural search found better papers, not better paragraphs</h2>
+        <p>Before that, I worked alone to fine-tune two neural models on a single 8 GB graphics card. Unlike keyword search, they can match text that uses different words.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">nDCG@5</th><th scope="col" class="num">Papers</th><th scope="col" class="num">Paragraphs</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Keyword search (BM25)</th><td class="num">0.544</td><td class="num">0.419</td></tr>
+              <tr><th scope="row">My MiniLM</th><td class="num">0.627</td><td class="num">0.391</td></tr>
+              <tr><th scope="row">My SPLADE</th><td class="num">0.590</td><td class="num">0.385</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Both were better at finding papers, by more than chance would explain. The paragraph differences could be chance. My training also added little: MiniLM already scored 0.620 before I fine-tuned it.</p>
+        <p>One question about Bitcoin shows the appeal. It asked about "operational commands", but the answer said "opcodes". Keyword search ranked that paragraph 13th, and SPLADE ranked it first.</p>
+      </section>
+
+      <section aria-labelledby="s-role">
+        <h2 id="s-role">Who did what</h2>
+        <ul>
+          <li><strong>Me:</strong> the two neural models in the table above, and both of the writing approaches.</li>
+          <li><strong>Grace Kalonji:</strong> the judging step, the combined version, the scoring, and the SPLADE model that the language model tests started from.</li>
+          <li><strong>A four-person team:</strong> the keyword search from the first stage. I wrote the code that prepares the text.</li>
+        </ul>
+        <p>The code for the language model stage is <a href="https://github.com/grAceKalonji/cos487-course-project">on GitHub</a>, and so is <a href="https://github.com/DataBergin/COS487-Retrieveal">my neural search code</a>.</p>
+      </section>
+
+      <section aria-labelledby="s-limits">
+        <h2 id="s-limits">What still doesn't work</h2>
+        <ul>
+          <li><strong>Hard questions.</strong> For 29 of the 50 hardest, no system found a right paragraph in its top 100. Judging can only reorder what search already found.</li>
+          <li><strong>The paper comparison isn't perfectly even.</strong> Neural search scored a paper by its best paragraph, while keyword search scored the whole paper.</li>
+        </ul>
+        <p>The next step is to find better candidates first, by combining keyword and neural search and judging a longer list.</p>
+      </section>
+
+      <section aria-labelledby="s-method">
+        <h2 id="s-method">Method</h2>
+        <p class="note">Models were trained on separate questions from the 250 used for scoring. Systems were compared with paired t-tests, and the gain from judging has p &lt; 0.001. The language models were Qwen3-4B for writing and Qwen3-Reranker-4B for judging. We used Claude to help plan the language model stage and draft its code. Claude Code drafted this page from our slides, results and code.</p>
+      </section>
+    </main>
+
+    <footer class="contact" id="contact">
+      <h2>Contact</h2>
+      <p>Want to see the code behind a project? Email me and I'll walk you through it.</p>
+      <ul class="contact-links">
+        <li><a href="mailto:Jack.bergin@maine.edu">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/jack-bergin-938823257">LinkedIn</a></li>
+        <li><a href="https://github.com/DataBergin">GitHub</a></li>
+      </ul>
+    </footer>
+  </div>
+</body>
+</html>
