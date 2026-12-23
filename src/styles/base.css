@@ -38,14 +38,14 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ===== TABLES ===== */
 .table-scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.45; }
 th { text-align: left; font-weight: 550; color: var(--ink-2); vertical-align: bottom; }
 thead th { border-bottom: 1px solid var(--rule-strong); }
 th, td { padding: 0.65rem 1.25rem 0.65rem 0; }
 th:last-child, td:last-child { padding-right: 0; }
 td, tbody th { border-bottom: 1px solid var(--rule); vertical-align: top; }
 tbody th { color: var(--ink); }
-.num { text-align: right; white-space: nowrap; }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* ===== FOOTER ===== */
 .contact { margin-top: 5rem; padding: 2.5rem 0 4rem; border-top: 1px solid var(--rule-strong); }

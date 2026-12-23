@@ -37,7 +37,7 @@
     <main id="main">
       <div class="intro">
         <h1>Jack Bergin, CS student and aspiring data scientist</h1>
-        <p>I build prediction tools, web apps and low-level software. I come up with the idea, and my tools help bring it to life.</p>
+        <p>I build search engines, prediction models and low-level software. I come up with the idea, and my tools help bring it to life.</p>
       </div>
 
       <section class="lead" aria-labelledby="lead-title">
@@ -48,6 +48,7 @@
           </div>
           <div>
             <p>Grace Kalonji and I gave a language model three different jobs in a search engine for scientific papers. Only one of them made the results better.</p>
+            <p class="project-tools">Python, PyTorch, SPLADE, Qwen3</p>
             <p class="lead-more"><a href="/work/arxiv-search.html">Read what worked and what didn't</a></p>
           </div>
         </div>
@@ -59,21 +60,76 @@
       </section>
 
       <section class="block" id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">Projects</h2>
-        <div class="projects">
-          <table>
-            <thead><tr><th scope="col">Project</th><th scope="col">What it does</th><th scope="col">Built with</th></tr></thead>
-            <tbody>
-            <tr><th scope="row"><a href="/work/arxiv-search.html">arXiv Paper Search</a></th><td>Searches 34,308 scientific papers. Compares keyword search, neural models I fine-tuned, and three ways to add a language model.</td><td>Python, PyTorch, SPLADE, Qwen3</td></tr>
-            <tr><th scope="row"><a href="/work/legal-search.html">Legal Case Search</a></th><td>Finds the court cases a decision relies on, using small open language models. Team project on the COLIEE 2026 competition tasks.</td><td>Python, PyTorch, Qwen3, BM25</td></tr>
-            <tr><th scope="row"><a href="/work/ufc-styles.html">UFC Fighting Styles</a></th><td>Groups 915 UFC fighters by how they fight, then tests whether some styles beat others. Class project with Jake Craig.</td><td>R, Quarto, K-means, logistic regression</td></tr>
-            <tr><th scope="row"><a href="/work/betting-agents.html">Betting-Agents</a></th><td>Tests sports betting models for the NBA, NFL, MLB and soccer against real odds. Five Claude agents debate each NBA game.</td><td>Python, React, TypeScript, Claude</td></tr>
-            <tr><th scope="row"><a href="/work/retro-stock-predictor.html">RetroStockPredictor</a></th><td>Paper-trading system where rule-based analysts vote on a stock and a risk manager can veto the trade.</td><td>Python, FastAPI, PostgreSQL</td></tr>
-            <tr><th scope="row">AccessiSearch</th><td>Web search that re-ranks results by how accessible each page is, with checks for screen readers, low vision, dyslexia and more.</td><td>Python, Flask, BeautifulSoup</td></tr>
-            <tr><th scope="row">Rasterizer</th><td>Software renderer with triangle rasterization, Z-buffering and texture mapping. Runs on the CPU with no graphics API.</td><td>C++, linear algebra</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <h2 id="projects-title">More case studies</h2>
+        <article class="project">
+          <div class="project-text">
+            <p class="project-name">Legal Case Search</p>
+            <h3><a href="/work/legal-search.html">Three AI models did worse than one</a></h3>
+            <p>Grace Kalonji and I rebuilt two systems from a yearly legal search competition using small open language models. In one, combining three models scored below the best model alone until we changed the rule.</p>
+            <p class="project-tools">Python, PyTorch, Qwen3, BM25</p>
+          </div>
+          <figure class="figure">
+            <p class="figure-title">Accuracy at finding the supporting paragraphs</p>
+            <div class="chart" data-chart="systems"></div>
+            <figcaption>F1 score on the 2026 test set. 1.0 is perfect. We scored it ourselves and didn't enter the competition.</figcaption>
+          </figure>
+        </article>
+
+        <article class="project">
+          <div class="project-text">
+            <p class="project-name">UFC Fighting Styles</p>
+            <h3><a href="/work/ufc-styles.html">UFC styles aren't rock, paper, scissors</a></h3>
+            <p>Fans say a good matchup can beat a better fighter. Jake Craig and I grouped 915 fighters by how they fight and tested that on twelve years of results.</p>
+            <p class="project-tools">R, Quarto, K-means, logistic regression</p>
+          </div>
+          <figure class="figure">
+            <p class="figure-title">How often the style on the left won</p>
+            <div class="chart" data-chart="matchups"></div>
+            <figcaption>Blue means it won more than half.</figcaption>
+          </figure>
+        </article>
+
+        <article class="project">
+          <div class="project-text">
+            <p class="project-name">Betting-Agents</p>
+            <h3><a href="/work/betting-agents.html">My betting model lost to the market</a></h3>
+            <p>It tests models for the NBA, NFL, MLB and soccer against real odds, and logs its picks before results are known. The bigger the edge it claimed, the worse it did.</p>
+            <p class="project-tools">Python, React, TypeScript, Claude</p>
+          </div>
+          <figure class="figure">
+            <p class="figure-title">How much less accurate the model was than the odds</p>
+            <div class="chart" data-chart="edge-bands"></div>
+            <figcaption>Difference in Brier score on 1,390 picks. Zero means it matched the odds. Pale bars show the 95% range.</figcaption>
+          </figure>
+        </article>
+
+        <article class="project">
+          <div class="project-text">
+            <p class="project-name">RetroStockPredictor</p>
+            <h3><a href="/work/retro-stock-predictor.html">A 90% return that came from one trade</a></h3>
+            <p>A paper-trading system where rule-based analysts vote on a stock and a risk manager can veto the trade. I checked where its backtest gains came from.</p>
+            <p class="project-tools">Python, FastAPI, PostgreSQL</p>
+          </div>
+          <figure class="figure">
+            <p class="figure-title">Value of a $100,000 backtest account</p>
+            <div class="chart" data-chart="composition"></div>
+            <figcaption>May 2013 to February 2018, trading six technology stocks.</figcaption>
+          </figure>
+        </article>
+
+        <h2 class="other-title">Other projects</h2>
+        <dl class="other-projects">
+          <div>
+            <dt>AccessiSearch</dt>
+            <dd>Web search that re-ranks results by how accessible each page is, with checks for screen readers, low vision, dyslexia and more.</dd>
+            <dd class="project-tools">Python, Flask, BeautifulSoup</dd>
+          </div>
+          <div>
+            <dt>Rasterizer</dt>
+            <dd>Software renderer with triangle rasterization, Z-buffering and texture mapping. Runs on the CPU with no graphics API.</dd>
+            <dd class="project-tools">C++, linear algebra</dd>
+          </div>
+        </dl>
       </section>
 
       <section class="block about" id="about" aria-labelledby="about-title">
