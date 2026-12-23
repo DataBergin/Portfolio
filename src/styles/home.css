@@ -11,9 +11,17 @@
 
 .block { padding-top: 4.5rem; }
 .block > p { margin-top: 0.6rem; color: var(--ink-2); max-width: var(--text); }
-.projects { margin-top: 1.5rem; }
-.projects th:first-child { width: 21%; }
-.projects td:nth-child(3) { width: 28%; color: var(--ink-2); }
+.project { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 1.5rem 3rem; padding: 2.25rem 0 3rem; border-top: 1px solid var(--rule); }
+#projects-title + .project { margin-top: 1.5rem; border-top-color: var(--rule-strong); }
+.project h3 { margin: 0.4rem 0 0.8rem; font-size: 1.5rem; }
+.project h3 a { color: inherit; text-decoration-color: var(--data); }
+.project h3 a:hover { color: var(--data); }
+.project .figure { margin-top: 0; }
+.project-name, .project-tools { color: var(--ink-2); font-size: 0.95rem; }
+.project-tools { margin-top: 0.8rem; }
+.other-title { padding-top: 2.25rem; border-top: 1px solid var(--rule-strong); }
+.other-projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem 2.5rem; margin-top: 1.25rem; }
+.other-projects dt { font-weight: 600; }
 
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem 3rem; }
 .about p + p { margin-top: 0.8rem; }
@@ -21,12 +29,5 @@
 .facts dd + dt { margin-top: 1rem; }
 
 @media (max-width: 760px) {
-  .lead-text, .about { grid-template-columns: minmax(0, 1fr); }
-  /* the project table becomes a list, so nothing scrolls sideways */
-  .projects thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .projects table, .projects tbody, .projects tr, .projects th, .projects td { display: block; width: auto !important; }
-  .projects tr { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
-  .projects th, .projects td { padding: 0; border: 0; }
-  .projects td { margin-top: 0.3rem; }
-  .projects td:nth-child(3) { font-size: 0.9rem; color: var(--ink-2); }
+  .lead-text, .about, .project, .other-projects { grid-template-columns: minmax(0, 1fr); }
 }

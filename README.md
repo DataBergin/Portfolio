@@ -6,14 +6,14 @@ Built with [Vite](https://vite.dev) and TypeScript. The page that ships is plain
 
 ## Pages
 
-- `index.html` is the home page: a lead case study, a table of projects, and contact links.
+- `index.html` is the home page: a lead case study, the other case studies with their main charts, three smaller projects, and contact links.
 - `work/retro-stock-predictor.html` is a case study of RetroStockPredictor's backtest.
 - `work/betting-agents.html` is a case study of Betting-Agents, a betting model scored against the odds.
 - `work/arxiv-search.html` is a case study of searching arXiv papers with keyword, neural and language models. The home page features it.
 - `work/legal-search.html` is a case study of a team project on the COLIEE 2026 legal search tasks.
 - `work/ufc-styles.html` is a case study of a statistics project on UFC fighting styles, done in R.
 
-To add a case study, create `work/<name>.html`, add it to `input` in `vite.config.ts`, and link it from the project table.
+To add a case study, create `work/<name>.html`, add it to `input` in `vite.config.ts`, and add it to the home page with its chart. Each case study ends with a link to the next one, so update those too.
 
 ## Development
 

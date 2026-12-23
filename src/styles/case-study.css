@@ -13,6 +13,10 @@
 .study .table-scroll { margin-top: 1.5rem; max-width: 800px; }
 .study .note { font-size: 0.95rem; color: var(--ink-2); }
 
+.next-study { margin-top: 4.5rem; }
+.next-study p { color: var(--ink-2); font-size: 0.95rem; }
+.next-study a { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+
 .screenshot { margin-top: 1.75rem; }
 .screenshot img { border: 1px solid var(--rule); }
 
